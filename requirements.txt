@@ -1,0 +1,13 @@
+langchain>=0.2,<0.4
+langchain-community>=0.2,<0.4
+langchain-ollama>=0.1
+langgraph>=0.2
+langchain-huggingface>=0.0.3
+sentence-transformers>=2.2
+chromadb>=0.5
+beautifulsoup4>=4.12
+lxml>=5.0
+fastapi>=0.111
+uvicorn[standard]>=0.30
+pydantic>=2
+sec-edgar-downloader>=5.0

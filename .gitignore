@@ -1,0 +1,10 @@
+chroma_db/
+data/*.htm
+data/*.html
+data/*.txt
+data/sec-edgar-filings/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env

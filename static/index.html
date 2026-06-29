@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agentic RAG over Financial Filings</title>
+<style>
+  :root { --navy:#0B1F3A; --bg:#f6f7f9; --line:#e3e6ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:#1a1a1a; }
+  header { background:var(--navy); color:#fff; padding:16px 22px; }
+  header h1 { margin:0; font-size:18px; font-weight:700; }
+  header p { margin:4px 0 0; font-size:13px; opacity:.8; }
+  main { max-width:780px; margin:0 auto; padding:18px; }
+  #log { display:flex; flex-direction:column; gap:12px; min-height:50vh; }
+  .msg { padding:12px 14px; border-radius:12px; line-height:1.5; font-size:15px; white-space:pre-wrap; }
+  .user { background:var(--navy); color:#fff; align-self:flex-end; max-width:80%; }
+  .bot { background:#fff; border:1px solid var(--line); align-self:flex-start; max-width:90%; }
+  .src { margin-top:8px; font-size:12px; color:#667; }
+  form { display:flex; gap:8px; margin-top:16px; }
+  input { flex:1; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font-size:15px; }
+  button { padding:12px 18px; border:0; border-radius:10px; background:var(--navy); color:#fff; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Agentic RAG over Financial Filings</h1>
+  <p>Ask about the 10-K filings in the index. Answers are grounded in cited passages, or it abstains.</p>
+</header>
+<main>
+  <div id="log"></div>
+  <form id="f">
+    <input id="q" autocomplete="off" placeholder="e.g. What are the main risk factors disclosed by JPMorgan?" />
+    <button id="send" type="submit">Ask</button>
+  </form>
+</main>
+<script>
+const log = document.getElementById('log');
+const form = document.getElementById('f');
+const input = document.getElementById('q');
+const send = document.getElementById('send');
+
+function bubble(text, cls) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + cls;
+  d.textContent = text;
+  log.appendChild(d);
+  log.scrollIntoView({ block: 'end' });
+  return d;
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const question = input.value.trim();
+  if (!question) return;
+  bubble(question, 'user');
+  input.value = '';
+  send.disabled = true;
+  const thinking = bubble('Thinking...', 'bot');
+  try {
+    const r = await fetch('/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question })
+    });
+    const data = await r.json();
+    thinking.textContent = data.answer;
+    if (data.sources && data.sources.length) {
+      const s = document.createElement('div');
+      s.className = 'src';
+      s.textContent = 'Retrieved: ' + data.sources.join(', ');
+      thinking.appendChild(s);
+    }
+  } catch (err) {
+    thinking.textContent = 'Error: ' + err;
+  } finally {
+    send.disabled = false;
+    input.focus();
+  }
+});
+</script>
+</body>
+</html>

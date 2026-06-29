@@ -1,0 +1,27 @@
+{"question": "What does JPMorgan describe as its primary risk factors?", "expected_source": "JPM", "answerable": true}
+{"question": "How does JPMorgan describe risks from interest rate changes?", "expected_source": "JPM", "answerable": true}
+{"question": "What does JPMorgan disclose about operational risk and cybersecurity?", "expected_source": "JPM", "answerable": true}
+{"question": "How does JPMorgan describe its approach to climate-related financial risk?", "expected_source": "JPM", "answerable": true}
+{"question": "What does JPMorgan say about its Common Equity Tier 1 (CET1) capital ratio?", "expected_source": "JPM", "answerable": true}
+{"question": "How does JPMorgan describe its liquidity and funding sources?", "expected_source": "JPM", "answerable": true}
+{"question": "What does JPMorgan say about its dividend and capital return policy?", "expected_source": "JPM", "answerable": true}
+{"question": "How does Goldman Sachs describe competition in its industry?", "expected_source": "GS", "answerable": true}
+{"question": "What are Goldman Sachs's primary sources of revenue?", "expected_source": "GS", "answerable": true}
+{"question": "What does Goldman Sachs disclose about market risk and value-at-risk?", "expected_source": "GS", "answerable": true}
+{"question": "How does Goldman Sachs describe its asset and wealth management business?", "expected_source": "GS", "answerable": true}
+{"question": "What does Goldman Sachs say about regulatory capital requirements?", "expected_source": "GS", "answerable": true}
+{"question": "What legal proceedings does Goldman Sachs disclose?", "expected_source": "GS", "answerable": true}
+{"question": "What human capital or workforce information does Goldman Sachs report?", "expected_source": "GS", "answerable": true}
+{"question": "What does NVIDIA say about supply chain or manufacturing risk?", "expected_source": "NVDA", "answerable": true}
+{"question": "How does NVIDIA describe its research and development efforts?", "expected_source": "NVDA", "answerable": true}
+{"question": "What does NVIDIA say about competition for its products?", "expected_source": "NVDA", "answerable": true}
+{"question": "What does NVIDIA disclose about export controls affecting sales to China?", "expected_source": "NVDA", "answerable": true}
+{"question": "What does NVIDIA say about its dependence on third-party foundries?", "expected_source": "NVDA", "answerable": true}
+{"question": "How does NVIDIA describe demand for its data center products?", "expected_source": "NVDA", "answerable": true}
+{"question": "What is the CEO's personal home address?", "expected_source": null, "answerable": false}
+{"question": "What will the company's stock price be next quarter?", "expected_source": null, "answerable": false}
+{"question": "What did the company post on social media last week?", "expected_source": null, "answerable": false}
+{"question": "How many employees will the company hire next year?", "expected_source": null, "answerable": false}
+{"question": "What is the CEO's personal cell phone number?", "expected_source": null, "answerable": false}
+{"question": "Which competitor will the company acquire next?", "expected_source": null, "answerable": false}
+{"question": "What was said in the most recent private board meeting?", "expected_source": null, "answerable": false}
